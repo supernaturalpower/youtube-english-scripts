@@ -46,18 +46,18 @@ python run_weekly_update.py 7
 
 ---
 
-## 📂 파일 구조
+## 📂 저장소 파일 구조
 ```
 ├── .github/workflows/
 │   └── weekly-english-scripts.yml   # GitHub Actions 주간 스케줄러 워크플로우
-├── engstudy.html                    # 웹 브라우저용 실전 영어 학습 통합 대시보드
-├── index.html                       # GitHub Pages용 메인 웹 대시보드
-├── docx_builder.py                  # A4 가로형 7열 고품질 Word 문서 생성 모듈
-├── hankim_parser.py                 # 한킴 잉글리시 전용 설명란/예문 파서
+├── engstudy.html                    # 🌟 웹 브라우저용 실전 영어 학습 통합 대시보드
+├── index.html                       # 🌟 GitHub Pages용 메인 웹 대시보드
 ├── html_dashboard_builder.py        # HTML 대시보드 자동 누적 갱신 모듈
 ├── run_weekly_update.py             # 주간 업데이트 메인 오케스트레이터
-├── transcript_extractor.py          # Whisper AI 오디오 전사 및 텍스트 구조화
 ├── youtube_collector.py             # YouTube Data API v3 신규 영상 수집 모듈
+├── transcript_extractor.py          # Whisper AI 오디오 전사 및 텍스트 구조화
+├── hankim_parser.py                 # 한킴 잉글리시 전용 설명란/예문 파서
+├── docx_builder.py                  # 로컬 Word 문서 빌더
 ├── weekly_channel_config.json       # 6개 채널 메타데이터 및 설정
 ├── weekly_processed_cache.json      # 중복 처리 방지 영구 캐시
 ├── weekly_transcripts_cache.json    # 오디오 전사 결과 캐시

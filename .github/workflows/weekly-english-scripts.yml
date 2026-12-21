@@ -53,29 +53,29 @@ jobs:
           echo "Running weekly updater with days_back = $DAYS"
           python run_weekly_update.py "$DAYS"
 
-      - name: Commit and push updated Word docs and cache
+      - name: Commit and push updated HTML dashboard and cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           
-          git add *.docx *.html weekly_processed_cache.json weekly_transcripts_cache.json || true
+          git add engstudy.html index.html weekly_processed_cache.json weekly_transcripts_cache.json || true
           
           if git diff --staged --quiet; then
             echo "No new documents or cache updates to commit."
           else
             WEEK_LABEL=$(date +'%Y-%m-%d')
-            git commit -m "chore(english): auto-update weekly english scripts ($WEEK_LABEL) [skip ci]"
+            git commit -m "chore(english): auto-update HTML dashboard and cache ($WEEK_LABEL) [skip ci]"
             git push origin HEAD:${{ github.ref_name }}
-            echo "Successfully pushed updated English scripts and HTML dashboard to GitHub."
+            echo "Successfully pushed updated HTML dashboard to GitHub."
           fi
 
-      - name: Upload Word Documents and HTML Dashboard as Artifacts
+      - name: Upload HTML Dashboard and Cache as Artifacts
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: weekly-english-word-docs-and-html
+          name: weekly-english-html-dashboard
           path: |
-            *.docx
-            *.html
+            engstudy.html
+            index.html
           if-no-files-found: warn
           retention-days: 30

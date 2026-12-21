@@ -10,5 +10,24 @@ Thumbs.db
 *.mp3
 *.wav
 *.zip
+
+# Exclude Word and PDF documents from GitHub
+*.docx
+*.pdf
+
+# Exclude raw legacy large JSONs (keep only weekly_* configs and caches)
+*_raw.json
+*_all.json
+*all_years.json
+*verified_entries_*.json
+*verified_transcripts_*.json
+*youtube_api_data.json
+*comments_cache.json
+hankim_all_raw.json
+lvacdmy_all_years.json
+kelly_raw_all.json
+kelly_comments_cache.json
+
+# Local scripts
 영어회화/
 토플/
