@@ -58,7 +58,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           
-          git add *.docx weekly_processed_cache.json weekly_transcripts_cache.json || true
+          git add *.docx *.html weekly_processed_cache.json weekly_transcripts_cache.json || true
           
           if git diff --staged --quiet; then
             echo "No new documents or cache updates to commit."
@@ -66,14 +66,16 @@ jobs:
             WEEK_LABEL=$(date +'%Y-%m-%d')
             git commit -m "chore(english): auto-update weekly english scripts ($WEEK_LABEL) [skip ci]"
             git push origin HEAD:${{ github.ref_name }}
-            echo "Successfully pushed updated English scripts to GitHub."
+            echo "Successfully pushed updated English scripts and HTML dashboard to GitHub."
           fi
 
-      - name: Upload Word Documents as Artifacts
+      - name: Upload Word Documents and HTML Dashboard as Artifacts
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: weekly-english-word-docs
-          path: "*.docx"
+          name: weekly-english-word-docs-and-html
+          path: |
+            *.docx
+            *.html
           if-no-files-found: warn
           retention-days: 30

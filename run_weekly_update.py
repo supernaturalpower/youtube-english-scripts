@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 import youtube_collector
 import transcript_extractor
 import docx_builder
+import html_dashboard_builder
 
 load_dotenv()
 
@@ -105,7 +106,11 @@ def run_pipeline(days_back=7, force_uncached=False):
             channel_title=ch_conf.get('name', ch_key)
         )
 
-    # 5. Update processed cache
+    # 5. Update HTML Dashboard
+    logger.info("\n[5/5] 웹 학습용 HTML 대시보드(youtube_english_master_dashboard.html, index.html) 갱신 중...")
+    html_dashboard_builder.update_html_dashboard(processed_by_channel)
+
+    # 6. Update processed cache
     cached_ids = youtube_collector.load_cache()
     for item in all_processed_vids:
         cached_ids.add(item['video_id'])
