@@ -1,4 +1,4 @@
-name: Weekly YouTube English Scripts Updater
+name: Weekly YouTube English Updater
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       days_back:
-        description: "조회할 최근 일수 (Days back to check, 기본: 7일)"
+        description: "조회할 최근 일수 (기본: 7일)"
         required: false
         default: "7"
 
@@ -15,9 +15,9 @@ permissions:
   contents: write
 
 jobs:
-  update-english-scripts:
+  update-english-hub:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
 
     steps:
       - name: Check out repository
@@ -32,17 +32,14 @@ jobs:
           cache: "pip"
           cache-dependency-path: "requirements.txt"
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg & Python dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-
-      - name: Install Python dependencies
-        run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run Weekly English Scripts Updater
+      - name: Run All-in-One Updater Engine
         env:
           YOUTUBE_APIKEY: ${{ secrets.YOUTUBE_APIKEY }}
         run: |
@@ -50,10 +47,10 @@ jobs:
           if [ -z "$DAYS" ]; then
             DAYS="7"
           fi
-          echo "Running weekly updater with days_back = $DAYS"
-          python run_weekly_update.py "$DAYS"
+          echo "Running updater.py with days_back = $DAYS"
+          python updater.py "$DAYS"
 
-      - name: Commit and push updated HTML dashboard and cache
+      - name: Commit and push updated HTML dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -61,21 +58,10 @@ jobs:
           git add engstudy.html index.html weekly_processed_cache.json weekly_transcripts_cache.json || true
           
           if git diff --staged --quiet; then
-            echo "No new documents or cache updates to commit."
+            echo "No new updates to commit."
           else
             WEEK_LABEL=$(date +'%Y-%m-%d')
-            git commit -m "chore(english): auto-update HTML dashboard and cache ($WEEK_LABEL) [skip ci]"
+            git commit -m "chore(hub): auto-update English dashboard ($WEEK_LABEL) [skip ci]"
             git push origin HEAD:${{ github.ref_name }}
-            echo "Successfully pushed updated HTML dashboard to GitHub."
+            echo "Successfully pushed updated engstudy.html to GitHub."
           fi
-
-      - name: Upload HTML Dashboard and Cache as Artifacts
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: weekly-english-html-dashboard
-          path: |
-            engstudy.html
-            index.html
-          if-no-files-found: warn
-          retention-days: 30
