@@ -4,7 +4,7 @@ import json
 import shutil
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DASHBOARD_PATH = os.path.join(BASE_DIR, 'youtube_english_master_dashboard.html')
+DASHBOARD_PATH = os.path.join(BASE_DIR, 'engstudy.html')
 INDEX_PATH = os.path.join(BASE_DIR, 'index.html')
 
 CHANNEL_KEY_MAP = {

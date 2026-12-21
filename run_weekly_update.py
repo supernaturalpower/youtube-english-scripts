@@ -107,7 +107,7 @@ def run_pipeline(days_back=7, force_uncached=False):
         )
 
     # 5. Update HTML Dashboard
-    logger.info("\n[5/5] 웹 학습용 HTML 대시보드(youtube_english_master_dashboard.html, index.html) 갱신 중...")
+    logger.info("\n[5/5] 웹 학습용 HTML 대시보드(engstudy.html, index.html) 갱신 중...")
     html_dashboard_builder.update_html_dashboard(processed_by_channel)
 
     # 6. Update processed cache

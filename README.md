@@ -50,8 +50,11 @@ python run_weekly_update.py 7
 ```
 ├── .github/workflows/
 │   └── weekly-english-scripts.yml   # GitHub Actions 주간 스케줄러 워크플로우
+├── engstudy.html                    # 웹 브라우저용 실전 영어 학습 통합 대시보드
+├── index.html                       # GitHub Pages용 메인 웹 대시보드
 ├── docx_builder.py                  # A4 가로형 7열 고품질 Word 문서 생성 모듈
 ├── hankim_parser.py                 # 한킴 잉글리시 전용 설명란/예문 파서
+├── html_dashboard_builder.py        # HTML 대시보드 자동 누적 갱신 모듈
 ├── run_weekly_update.py             # 주간 업데이트 메인 오케스트레이터
 ├── transcript_extractor.py          # Whisper AI 오디오 전사 및 텍스트 구조화
 ├── youtube_collector.py             # YouTube Data API v3 신규 영상 수집 모듈
