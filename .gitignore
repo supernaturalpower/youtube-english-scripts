@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+temp_stt_*
+temp_test_*
+.env
+.DS_Store
+Thumbs.db
+*.mp3
+*.wav
+*.zip
+영어회화/
+토플/

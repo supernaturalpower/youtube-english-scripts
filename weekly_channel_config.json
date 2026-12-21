@@ -1,0 +1,74 @@
+{
+  "channels": [
+    {
+      "key": "guseul",
+      "name": "구슬쌤",
+      "channel_id": "UC7k5xDVLrRNQMrdlNHx8IQQ",
+      "uploads_playlist_id": "UU7k5xDVLrRNQMrdlNHx8IQQ",
+      "handle": "@구슬쌤",
+      "master_doc_template": "guseul_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "hanbin",
+      "name": "한빈쌤",
+      "channel_id": "UCTAgwDCcCF6oAY1t8NMdlew",
+      "uploads_playlist_id": "UUTAgwDCcCF6oAY1t8NMdlew",
+      "handle": "@hanbin_ssam",
+      "master_doc_template": "hanbin_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "liveacademy",
+      "name": "빨간모자쌤 (라이브아카데미)",
+      "channel_id": "UCGDA1e6qQSAH0R9hoip9VrA",
+      "uploads_playlist_id": "UUGDA1e6qQSAH0R9hoip9VrA",
+      "handle": "@liveacademy",
+      "master_doc_template": "liveacademy_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "liveacademy_toddler",
+      "name": "빨간모자쌤 (라이브아카데미 토들러)",
+      "channel_id": "UCKpcxgzrqu7dcolZf5Dpx_Q",
+      "uploads_playlist_id": "UUKpcxgzrqu7dcolZf5Dpx_Q",
+      "handle": "@liveacademy_todak",
+      "master_doc_template": "liveacademy_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "befm",
+      "name": "부산영어방송",
+      "channel_id": "UCQu6uQEnCNKD8BeYmgoLEeA",
+      "uploads_playlist_id": "UUQu6uQEnCNKD8BeYmgoLEeA",
+      "handle": "@befm",
+      "master_doc_template": "BeFM_Shorts_English_Expressions_{year}.docx",
+      "filter_type": "shorts_and_english",
+      "desc_or_comment": true
+    },
+    {
+      "key": "hankim",
+      "name": "한킴 잉글리시",
+      "channel_id": "UC0y1SqfqS_LY3Hfo2PgzIOw",
+      "uploads_playlist_id": "UU0y1SqfqS_LY3Hfo2PgzIOw",
+      "handle": "@hankim.english",
+      "master_doc_template": "hankim_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "kelly",
+      "name": "켈리쌤",
+      "channel_id": "UCOfPBjrT7sFiBe3Bl2e9bEA",
+      "uploads_playlist_id": "UUOfPBjrT7sFiBe3Bl2e9bEA",
+      "handle": "@influenglish",
+      "master_doc_template": "kelly_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    }
+  ]
+}
