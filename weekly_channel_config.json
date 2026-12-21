@@ -7,7 +7,8 @@
       "uploads_playlist_id": "UU7k5xDVLrRNQMrdlNHx8IQQ",
       "handle": "@구슬쌤",
       "master_doc_template": "guseul_{year}.docx",
-      "filter_type": "all",
+      "filter_type": "summary_only",
+      "include_keywords": ["총정리", "모음", "한번에", "핵심", "150개", "100개", "마스터", "모음집", "정리", "패턴"],
       "desc_or_comment": true
     },
     {
@@ -27,7 +28,8 @@
       "uploads_playlist_id": "UUGDA1e6qQSAH0R9hoip9VrA",
       "handle": "@liveacademy",
       "master_doc_template": "liveacademy_{year}.docx",
-      "filter_type": "all",
+      "filter_type": "core_lecture_only",
+      "exclude_keywords": ["출간 기념", "실시간 이벤트", "Q&A", "라이브 방송", "책 소개", "공지", "이벤트", "잡담"],
       "desc_or_comment": true
     },
     {
@@ -37,7 +39,8 @@
       "uploads_playlist_id": "UUKpcxgzrqu7dcolZf5Dpx_Q",
       "handle": "@liveacademy_todak",
       "master_doc_template": "liveacademy_{year}.docx",
-      "filter_type": "all",
+      "filter_type": "core_lecture_only",
+      "exclude_keywords": ["실시간 이벤트", "Q&A", "라이브 방송", "공지", "이벤트"],
       "desc_or_comment": true
     },
     {

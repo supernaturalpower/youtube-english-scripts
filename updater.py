@@ -149,9 +149,27 @@ def collect_new_videos(days_back=7):
             v_info = item_map[vid]
             dur_sec = parse_iso8601_duration(details_map.get(vid, {}).get('duration', ''))
             v_info['duration_seconds'] = dur_sec
+            v_title = v_info['title']
+            v_desc = v_info.get('description', '')
 
-            if filter_type == "shorts_and_english" and not is_befm_target(v_info['title'], dur_sec):
+            # 1. BeFM Shorts/English Filter
+            if filter_type == "shorts_and_english" and not is_befm_target(v_title, dur_sec):
                 continue
+
+            # 2. Guseul Summary-Only Filter
+            if filter_type == "summary_only":
+                inc_kw = ch.get('include_keywords', ["총정리", "모음", "핵심", "150개", "100개", "한번에"])
+                combined_check = f"{v_title} {v_desc}".lower()
+                if not any(k.lower() in combined_check for k in inc_kw):
+                    # print(f"  [스킵: 구슬쌤 일반영상] {v_title}")
+                    continue
+
+            # 3. Red Hat Core-Lecture-Only Filter
+            if filter_type == "core_lecture_only":
+                exc_kw = ch.get('exclude_keywords', ["출간 기념", "실시간 이벤트", "Q&A", "라이브 방송", "책 소개", "공지", "이벤트"])
+                if any(k in v_title for k in exc_kw):
+                    # print(f"  [스킵: 빨간모자쌤 이벤트/수다방송] {v_title}")
+                    continue
 
             valid_items.append(v_info)
             print(f"  [{name}] 감지: [{v_info['published_at']}] {v_info['title']} ({vid})")
