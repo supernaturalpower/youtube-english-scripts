@@ -54,6 +54,7 @@ python run_weekly_update.py 7
 ├── index.html                       # 🌟 GitHub Pages용 메인 웹 대시보드
 ├── html_dashboard_builder.py        # HTML 대시보드 자동 누적 갱신 모듈
 ├── run_weekly_update.py             # 주간 업데이트 메인 오케스트레이터
+├── script_verifier.py               # 🛡️ 유튜브 원본 오디오 대사 1:1 자동 교차 검증 게이트
 ├── youtube_collector.py             # YouTube Data API v3 신규 영상 수집 모듈
 ├── transcript_extractor.py          # Whisper AI 오디오 전사 및 텍스트 구조화
 ├── hankim_parser.py                 # 한킴 잉글리시 전용 설명란/예문 파서

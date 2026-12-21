@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 
 import youtube_collector
 import transcript_extractor
+import script_verifier
 import docx_builder
 import html_dashboard_builder
 
@@ -63,18 +64,43 @@ def run_pipeline(days_back=7, force_uncached=False):
         logger.info("=" * 70)
         return
 
-    logger.info(f"\n[2/4] 총 {total_new}편 신규 영상 스크립트(Whisper STT 및 설명란) 추출 시작...")
-    processed_by_channel = {}
-    all_processed_vids = []
+    logger.info(f"\n[2/5] 총 {total_new}편 신규 영상 스크립트(Whisper STT 및 설명란) 추출 시작...")
+    extracted_by_channel = {}
 
     for ch_key, vids in collected_vids.items():
         if not vids:
-            processed_by_channel[ch_key] = []
+            extracted_by_channel[ch_key] = []
             continue
-        logger.info(f"\n--- {vids[0]['channel_name']} ({len(vids)}편 처리 중) ---")
+        logger.info(f"\n--- {vids[0]['channel_name']} ({len(vids)}편 추출 중) ---")
         items = transcript_extractor.process_channel_videos(vids)
-        processed_by_channel[ch_key] = items
-        all_processed_vids.extend(items)
+        extracted_by_channel[ch_key] = items
+
+    # 2.5 Verification Gate (1:1 Audio & Spoken Dialogue Cross-Check)
+    logger.info("\n" + "-" * 70)
+    logger.info("🛡️ [검증 게이트] 유튜브 원본 오디오 대사 vs 추출 스크립트 1:1 교차 재검증 수행 중...")
+    logger.info("-" * 70)
+
+    processed_by_channel = {}
+    all_processed_vids = []
+    total_verified = 0
+    total_rejected = 0
+
+    for ch_key, items in extracted_by_channel.items():
+        verified, rejected = script_verifier.verify_channel_batch(items)
+        processed_by_channel[ch_key] = verified
+        all_processed_vids.extend(verified)
+        total_verified += len(verified)
+        total_rejected += len(rejected)
+
+        for rej, audit in rejected:
+            logger.warning(f"  ⚠️ [반려/제외] {rej.get('title')} -> 검증 실패: {audit}")
+
+    logger.info(f"  ➔ 검증 결과: 승인(VERIFIED) {total_verified}편 / 반려(REJECTED) {total_rejected}편")
+
+    if total_verified == 0:
+        logger.info("\n✅ 검증을 통과한 신규 영상이 없습니다. 작업을 완료합니다.")
+        logger.info("=" * 70)
+        return
 
     # 3. Build Weekly Digest Document
     week_label = get_korean_week_label()
