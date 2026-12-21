@@ -10,12 +10,25 @@ Thumbs.db
 *.mp3
 *.wav
 *.zip
+*.bat
 
 # Exclude Word and PDF documents from GitHub
 *.docx
 *.pdf
 
-# Exclude raw legacy large JSONs (keep only weekly_* configs and caches)
+# Exclude legacy scripts and guides (keep only core automation scripts)
+build_*.py
+extract_*.py
+fetch_*.py
+generate_*.py
+process_*.py
+rebuild_*.py
+verify_*.py
+seed_*.py
+README_주간자동화_사용법.md
+YOUTUBE_SHORTS_SCRIPT_VERIFICATION_GUIDE.md
+
+# Exclude raw legacy large JSONs
 *_raw.json
 *_all.json
 *all_years.json
@@ -28,6 +41,6 @@ lvacdmy_all_years.json
 kelly_raw_all.json
 kelly_comments_cache.json
 
-# Local scripts
+# Local folders
 영어회화/
 토플/
