@@ -8,7 +8,18 @@
       "handle": "@구슬쌤",
       "master_doc_template": "guseul_{year}.docx",
       "filter_type": "summary_only",
-      "include_keywords": ["총정리", "모음", "한번에", "핵심", "150개", "100개", "마스터", "모음집", "정리", "패턴"],
+      "include_keywords": [
+        "총정리",
+        "모음",
+        "한번에",
+        "핵심",
+        "150개",
+        "100개",
+        "마스터",
+        "모음집",
+        "정리",
+        "패턴"
+      ],
       "desc_or_comment": true
     },
     {
@@ -29,7 +40,16 @@
       "handle": "@liveacademy",
       "master_doc_template": "liveacademy_{year}.docx",
       "filter_type": "core_lecture_only",
-      "exclude_keywords": ["출간 기념", "실시간 이벤트", "Q&A", "라이브 방송", "책 소개", "공지", "이벤트", "잡담"],
+      "exclude_keywords": [
+        "출간 기념",
+        "실시간 이벤트",
+        "Q&A",
+        "라이브 방송",
+        "책 소개",
+        "공지",
+        "이벤트",
+        "잡담"
+      ],
       "desc_or_comment": true
     },
     {
@@ -40,7 +60,13 @@
       "handle": "@liveacademy_todak",
       "master_doc_template": "liveacademy_{year}.docx",
       "filter_type": "core_lecture_only",
-      "exclude_keywords": ["실시간 이벤트", "Q&A", "라이브 방송", "공지", "이벤트"],
+      "exclude_keywords": [
+        "실시간 이벤트",
+        "Q&A",
+        "라이브 방송",
+        "공지",
+        "이벤트"
+      ],
       "desc_or_comment": true
     },
     {
@@ -70,6 +96,26 @@
       "uploads_playlist_id": "UUOfPBjrT7sFiBe3Bl2e9bEA",
       "handle": "@influenglish",
       "master_doc_template": "kelly_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "daegu",
+      "name": "대구영어 (마이애미어학원)",
+      "channel_id": "UCN86HtEFIf5hAr3RDSDcktw",
+      "uploads_playlist_id": "UUN86HtEFIf5hAr3RDSDcktw",
+      "handle": "@daegu_english",
+      "master_doc_template": "daegu_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "jane",
+      "name": "회사영어 제인",
+      "channel_id": "UCVI65BUSkVVebNrPov0WeIw",
+      "uploads_playlist_id": "UUVI65BUSkVVebNrPov0WeIw",
+      "handle": "@jane_biz_english",
+      "master_doc_template": "jane_{year}.docx",
       "filter_type": "all",
       "desc_or_comment": true
     }

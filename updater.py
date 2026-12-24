@@ -29,7 +29,9 @@ CHANNEL_KEY_MAP = {
     'liveacademy_toddler': 'redhat',
     'befm': 'befm',
     'hankim': 'hankim',
-    'kelly': 'kelly'
+    'kelly': 'kelly',
+    'daegu': 'daegu',
+    'jane': 'jane'
 }
 
 CHANNEL_NAME_MAP = {
@@ -38,7 +40,9 @@ CHANNEL_NAME_MAP = {
     'kelly': 'Kelly (캘리쌤)',
     'hankim': 'HanKim (한킴 잉글리시)',
     'guseul': 'Guseul (구슬쌤)',
-    'befm': 'BeFM (부산영어방송)'
+    'befm': 'BeFM (부산영어방송)',
+    'daegu': '대구영어 (마이애미어학원)',
+    'jane': '회사영어 제인'
 }
 
 # ---------------------------------------------------------------------------
@@ -353,7 +357,7 @@ def update_dashboard_html(verified_items_by_channel):
     with open(DASHBOARD_PATH, 'r', encoding='utf-8') as f:
         html = f.read()
 
-    m = re.search(r'(const RAW_DATA = )(\{.*?\})(;\s+let currentChannel)', html, re.DOTALL)
+    m = re.search(r'(const RAW_DATA = )(\{.*?\})(;\s*(?://|let|const|var|function))', html, re.DOTALL)
     if not m:
         print("  [HTML Error] RAW_DATA not found in HTML.")
         return
