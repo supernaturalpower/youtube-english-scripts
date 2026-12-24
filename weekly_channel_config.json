@@ -118,6 +118,26 @@
       "master_doc_template": "jane_{year}.docx",
       "filter_type": "all",
       "desc_or_comment": true
+    },
+    {
+      "key": "form",
+      "name": "폼나는 영어",
+      "channel_id": "UCmwspFbQlWYlUrHHMyWXAhw",
+      "uploads_playlist_id": "UUmwspFbQlWYlUrHHMyWXAhw",
+      "handle": "@form_english",
+      "master_doc_template": "form_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "usa",
+      "name": "미국에서 통하는 영어",
+      "channel_id": "UCJdbBezF4hrLBBP8TKQvSBg",
+      "uploads_playlist_id": "UUJdbBezF4hrLBBP8TKQvSBg",
+      "handle": "@usa_english",
+      "master_doc_template": "usa_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
     }
   ]
 }

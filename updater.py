@@ -31,7 +31,9 @@ CHANNEL_KEY_MAP = {
     'hankim': 'hankim',
     'kelly': 'kelly',
     'daegu': 'daegu',
-    'jane': 'jane'
+    'jane': 'jane',
+    'form': 'form',
+    'usa': 'usa'
 }
 
 CHANNEL_NAME_MAP = {
@@ -42,7 +44,9 @@ CHANNEL_NAME_MAP = {
     'guseul': 'Guseul (구슬쌤)',
     'befm': 'BeFM (부산영어방송)',
     'daegu': '대구영어 (마이애미어학원)',
-    'jane': '회사영어 제인'
+    'jane': '회사영어 제인',
+    'form': '폼나는 영어',
+    'usa': '미국에서 통하는 영어'
 }
 
 # ---------------------------------------------------------------------------
