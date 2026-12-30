@@ -2042,11 +2042,14 @@
 
         
         // ==========================================================================
-        // Bulletproof Clean YouTube Embed & Continuous Autoplay Studio Engine
+        // Bulletproof Clean YouTube Embed & Smart Shorts Continuous Autoplay Engine
         // ==========================================================================
         let currentModalItem = null;
         let isAutoplay = true;
         let isTransitioning = false;
+        let shortsLastTime = 0;
+        let shortsMaxDuration = 0;
+        let shortsPingInterval = null;
 
         function extractVideoId(url) {
             if (!url) return '';
@@ -2086,12 +2089,15 @@
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
 
-            // Load Video in Clean YouTube Iframe
+            // Load Video in Clean YouTube Iframe with Shorts Autoplay Engine
             loadVideoInPlayer(vid);
         }
 
         function loadVideoInPlayer(vid) {
             isTransitioning = false;
+            shortsLastTime = 0;
+            shortsMaxDuration = 0;
+
             const container = document.querySelector('.modal-iframe-wrap');
             if (!container || !vid) return;
 
@@ -2099,6 +2105,30 @@
             const embedUrl = `https://www.youtube.com/embed/${vid}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
 
             container.innerHTML = `<iframe id="modalIframe" src="${embedUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+
+            // Start polling heartbeat for Shorts duration & loop monitoring
+            startShortsHeartbeat();
+        }
+
+        function startShortsHeartbeat() {
+            if (shortsPingInterval) clearInterval(shortsPingInterval);
+            shortsPingInterval = setInterval(() => {
+                if (!isAutoplay || !currentModalItem || isTransitioning) return;
+                const iframe = document.getElementById('modalIframe');
+                if (iframe && iframe.contentWindow) {
+                    try {
+                        iframe.contentWindow.postMessage(JSON.stringify({
+                            event: 'listening',
+                            id: 1
+                        }), '*');
+                        iframe.contentWindow.postMessage(JSON.stringify({
+                            event: 'command',
+                            func: 'addEventListener',
+                            args: ['onStateChange']
+                        }), '*');
+                    } catch (e) {}
+                }
+            }, 800);
         }
 
         function showAutoplayToast(msg) {
@@ -2116,12 +2146,23 @@
             }, 2500);
         }
 
+        function triggerAutoAdvance(reasonText) {
+            if (isTransitioning || !isAutoplay) return;
+            isTransitioning = true;
+            showAutoplayToast(reasonText || '영상 종료 ▶ 다음 영상으로 자동 이동합니다');
+            setTimeout(() => {
+                playNextModalVideo();
+                isTransitioning = false;
+            }, 750);
+        }
+
         function startContinuousPlay() {
             const items = getFilteredData();
             if (items.length > 0) {
                 isAutoplay = true;
                 updateAutoplayUI();
-                showAutoplayToast('연속 자동재생이 시작되었습니다!');
+                const isShort = isShorts(items[0]);
+                showAutoplayToast(isShort ? '쇼츠 연속 자동재생이 시작되었습니다!' : '연속 자동재생이 시작되었습니다!');
                 openVideoModal(items[0].id);
             } else {
                 alert('재생할 영상이 없습니다.');
@@ -2177,6 +2218,10 @@
         function closeVideoModal() {
             const modal = document.getElementById('videoModal');
             modal.classList.remove('open');
+            if (shortsPingInterval) {
+                clearInterval(shortsPingInterval);
+                shortsPingInterval = null;
+            }
             const container = document.querySelector('.modal-iframe-wrap');
             if (container) {
                 container.innerHTML = '<iframe id="modalIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
@@ -2245,19 +2290,45 @@
             }
         });
 
-        // Universal YouTube PostMessage Hook for Auto-Advancing when video ends
+        // ==========================================================================
+        // Smart Universal YouTube PostMessage Hook (Handles Both Shorts & Long Videos)
+        // ==========================================================================
         window.addEventListener('message', (event) => {
             try {
                 const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-                if (data && isAutoplay && !isTransitioning) {
-                    // YouTube state 0 = ENDED
-                    if (data.info === 0 || (data.event === 'onStateChange' && data.info === 0)) {
-                        isTransitioning = true;
-                        showAutoplayToast('영상 종료 ▶ 다음 영상으로 자동 이동합니다');
-                        setTimeout(() => {
-                            playNextModalVideo();
-                            isTransitioning = false;
-                        }, 750);
+                if (!data || !isAutoplay || isTransitioning) return;
+
+                // 1. Standard YouTube Video Ended: state === 0
+                if (data.info === 0 || (data.event === 'onStateChange' && data.info === 0)) {
+                    triggerAutoAdvance('영상 종료 ▶ 다음 영상으로 자동 이동합니다');
+                    return;
+                }
+
+                // 2. YouTube Shorts Special: Time & Loop Detection (infoDelivery)
+                if (data.event === 'infoDelivery' && data.info) {
+                    const info = data.info;
+
+                    if (typeof info.duration === 'number' && info.duration > 0) {
+                        shortsMaxDuration = info.duration;
+                    }
+
+                    if (typeof info.currentTime === 'number') {
+                        const cur = info.currentTime;
+                        const dur = shortsMaxDuration || (info.duration || 0);
+
+                        // Trigger A: Video reached near the end (within 0.55s)
+                        if (dur > 2 && cur >= dur - 0.55) {
+                            triggerAutoAdvance('쇼츠 종료 ▶ 다음 쇼츠로 자동 이동합니다');
+                            return;
+                        }
+
+                        // Trigger B: Shorts auto-looped back to start (was near end, now reset to <1.2s)
+                        if (shortsLastTime > 4 && cur < 1.2 && (dur ? shortsLastTime >= dur - 2.5 : shortsLastTime > 12)) {
+                            triggerAutoAdvance('쇼츠 반복 감지 ▶ 다음 쇼츠로 자동 이동합니다');
+                            return;
+                        }
+
+                        shortsLastTime = cur;
                     }
                 }
             } catch (err) {}
