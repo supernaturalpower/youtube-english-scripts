@@ -48,7 +48,20 @@
         "책 소개",
         "공지",
         "이벤트",
-        "잡담"
+        "잡담",
+        "Chill & Thrill",
+        "Chill & Chat",
+        "Chill",
+        "Thrill",
+        "White Bat Audio",
+        "실시간채팅",
+        "AMA",
+        "Ask Me Anything",
+        "게임 같이 해요",
+        "영화 같은 게임",
+        "Friday Night",
+        "Saturday Night",
+        "Sunday Night"
       ],
       "desc_or_comment": true
     },
@@ -65,7 +78,23 @@
         "Q&A",
         "라이브 방송",
         "공지",
-        "이벤트"
+        "이벤트",
+        "출간 기념",
+        "책 소개",
+        "잡담",
+        "Chill & Thrill",
+        "Chill & Chat",
+        "Chill",
+        "Thrill",
+        "White Bat Audio",
+        "실시간채팅",
+        "AMA",
+        "Ask Me Anything",
+        "게임 같이 해요",
+        "영화 같은 게임",
+        "Friday Night",
+        "Saturday Night",
+        "Sunday Night"
       ],
       "desc_or_comment": true
     },
@@ -136,6 +165,16 @@
       "uploads_playlist_id": "UUJdbBezF4hrLBBP8TKQvSBg",
       "handle": "@usa_english",
       "master_doc_template": "usa_{year}.docx",
+      "filter_type": "all",
+      "desc_or_comment": true
+    },
+    {
+      "key": "sophie",
+      "name": "소피반 (Sophie Ban)",
+      "channel_id": "UCam5BTX9qo6Lf9itKcfhXEQ",
+      "uploads_playlist_id": "UUam5BTX9qo6Lf9itKcfhXEQ",
+      "handle": "@sophie_ban",
+      "master_doc_template": "sophie_{year}.docx",
       "filter_type": "all",
       "desc_or_comment": true
     }
